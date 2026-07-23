@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дневник здоровья · Анализ рынка</title>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --terra:#C75341; --warm:#D4A574; --black:#1a1a1a; --light:#F5F1E8;
+    --blue:#1B4965; --green:#2E8B57; --muted:#8a8378; --line:#e7e0d2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Comfortaa',cursive;background:var(--light);color:var(--black);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:56px 22px 90px}
+
+  /* Header */
+  .head{text-align:center;margin-bottom:46px}
+  .kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:14px}
+  .head h1{font-size:42px;font-weight:700;line-height:1.15;margin-bottom:12px}
+  .head .sub{color:var(--muted);font-size:15px;font-weight:300}
+  .meta{margin-top:18px;display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .chip{font-size:11px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 13px;color:var(--muted)}
+
+  /* Sections */
+  section{margin-bottom:40px}
+  .s-title{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;margin-bottom:18px}
+  .s-num{flex:none;width:30px;height:30px;border-radius:9px;background:var(--terra);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px;box-shadow:0 4px 18px rgba(199,83,65,.05)}
+  .card + .card{margin-top:14px}
+
+  /* Hero conclusion */
+  .hero{background:linear-gradient(135deg,var(--terra),#b0432f);color:#fff;border:none;padding:32px 30px}
+  .hero .lbl{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.85;font-weight:700;margin-bottom:12px}
+  .hero p{font-size:19px;font-weight:400}
+  .hero b{font-weight:700}
+
+  /* Stat tiles */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .stat .big{font-size:28px;font-weight:700;color:var(--terra);line-height:1.1}
+  .stat .lab{font-size:13px;color:var(--muted);margin-top:6px}
+
+  p.body{font-size:15px}
+  .lead{font-weight:700;color:var(--black)}
+  ul.clean{list-style:none;margin-top:6px}
+  ul.clean li{padding-left:24px;position:relative;margin-bottom:10px;font-size:15px}
+  ul.clean li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:50%;background:var(--warm)}
+  ul.clean li.tick::before{content:"✓";background:none;color:var(--green);font-size:14px;top:2px;width:auto;font-weight:700}
+
+  .warn{border-left:4px solid var(--warm);background:#fbf7ee}
+  .warn .tag{color:#b8852f;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+
+  /* Table */
+  .tablewrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;min-width:560px}
+  th{background:#faf6ec;text-align:left;padding:13px 16px;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);border-bottom:1px solid var(--line)}
+  td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td .seg{font-weight:700}
+  .allinone td{background:#fbf2ee}
+
+  /* Fork cards */
+  .forks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .fork{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;border-top:4px solid var(--terra)}
+  .fork.b{border-top-color:var(--blue)} .fork.c{border-top-color:var(--green)}
+  .fork .k{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--muted)}
+  .fork h4{font-size:16px;margin:6px 0 8px}
+  .fork p{font-size:13px;color:#5c574e}
+
+  /* Sources */
+  .src{font-size:12.5px;color:var(--muted)}
+  .src a{color:var(--terra);text-decoration:none;border-bottom:1px dotted var(--warm)}
+  .src a:hover{border-bottom-style:solid}
+  .src li{margin-bottom:5px}
+
+  .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+
+  @media(max-width:620px){
+    .head h1{font-size:30px}
+    .stats,.forks{grid-template-columns:1fr}
+    .wrap{padding:36px 16px 60px}
+    .hero p{font-size:17px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div class="kicker">Дневник здоровья · Исследование рынка</div>
+    <h1>Куда сесть новому<br>дневнику здоровья</h1>
+    <div class="sub">Холистические трекеры: тренировки + еда + сон + фото прогресса в одном</div>
+    <div class="meta">
+      <span class="chip">15 июля 2026</span>
+      <span class="chip">22 источника</span>
+      <span class="chip">25 фактов проверено · 10 отсеяно</span>
+    </div>
+  </div>
+
+  <!-- Conclusion -->
+  <section>
+    <div class="card hero">
+      <div class="lbl">🎯 Главный вывод</div>
+      <p><b>Свободное окно — в СНГ и Узбекистане.</b> Здесь конкуренты — это видео-подписки (FitStars, GymTeam) и офлайн-агрегаторы залов (1Fit). Инструмента для <b>самостоятельного логирования здоровья целиком</b> — с тренировками, едой, сном и фото прогресса в одном месте — с локальным игроком фактически нет. Именно туда метит продукт.</p>
+    </div>
+  </section>
+
+  <!-- 1. Market -->
+  <section>
+    <div class="s-title"><span class="s-num">1</span> Рынок большой и растёт</div>
+    <div class="stats">
+      <div class="stat"><div class="big">$12–13 млрд</div><div class="lab">объём рынка fitness-приложений, 2025</div></div>
+      <div class="stat"><div class="big">~13–14%</div><div class="lab">годовой рост (CAGR) до 2033–34</div></div>
+      <div class="stat"><div class="big">№1</div><div class="lab">Health &amp; Fitness — самая монетизируемая категория подписок</div></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="body">Медианный ARPU (за 14 дней) — <b>$0.44</b>, топ-квартиль <b>$1.31</b>; конверсия из триала в оплату <b>~40–42%</b>. Категория смещается к годовым подпискам.</p>
+    </div>
+    <div class="card warn" style="margin-top:14px">
+      <div class="tag">⚠️ Дыра в данных</div>
+      <p class="body">По рынку <b>именно Узбекистана / СНГ надёжных цифр найти не удалось</b> — несколько источников отсеяны при проверке как недостоверные. Это отсутствие данных, а не факт об объёме.</p>
+    </div>
+  </section>
+
+  <!-- 2. CIS -->
+  <section>
+    <div class="s-title"><span class="s-num">2</span> СНГ: продают контент, а не дневники</div>
+    <div class="card">
+      <ul class="clean">
+        <li><b>FitStars</b> (РФ, лидер, с 2017) — видеотренировки + дневник + рецепты + медитации. ~100k+ активных, выручка ~2,2 млрд ₽ (2025). Модель — <b>скидочное якорение</b>: тариф «Навсегда» 17 990 ₽ против перечёркнутых 51 636 ₽, промокоды 65–70%.</li>
+        <li><b>GymTeam</b> (~130k) — чистая подписка на видео, <b>без</b> питания, сна и фото.</li>
+        <li class="lead">Оба — это «смотри тренировку по видео», а не «логируй свою жизнь». Твоя идея — другой продукт.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Uzbekistan -->
+  <section>
+    <div class="s-title"><span class="s-num">3</span> Узбекистан: почти пусто</div>
+    <div class="card">
+      <ul class="clean">
+        <li><b>1Fit</b> — главный fitness-tech в Ташкенте (с 2022), но это <b>ClassPass-агрегатор абонементов</b> в залы (500+), а не дневник.</li>
+        <li>Локального холистического дневника <b>не найдено</b>. Но отсутствие находки ≠ доказательство, что его нет.</li>
+      </ul>
+      <div class="card warn" style="margin-top:16px">
+        <div class="tag">⚠️ Не опираться</div>
+        <p class="body">Данные о выручке 1Fit по Узбекистану ($1 млн/мес) <b>не прошли верификацию</b> — в питче не использовать.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Global neighbours -->
+  <section>
+    <div class="s-title"><span class="s-num">4</span> Глобальные соседи — для ориентира</div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Сегмент</th><th>Кто</th><th>Крючок</th><th>Цена</th></tr></thead>
+        <tbody>
+          <tr><td class="seg">Логгеры силовых</td><td>Hevy (14M+), Strong, Fitbod</td><td>простой лог тренировки</td><td>$3–5/мес</td></tr>
+          <tr><td class="seg">Кардио / актив</td><td>Strava</td><td>соцсеть + соревнование</td><td>$12/мес</td></tr>
+          <tr><td class="seg">Recovery</td><td>Whoop, Oura</td><td>сон / восстановление (+железо)</td><td>$30 · $6/мес</td></tr>
+          <tr><td class="seg">Питание</td><td>MyFitnessPal, Cronometer</td><td>база калорий</td><td>$10–25/мес</td></tr>
+          <tr><td class="seg">Тренер↔клиент B2B</td><td>Trainerize, TrueCoach, Everfit</td><td>оплата за клиента</td><td>~$26–137/мес</td></tr>
+          <tr class="allinone"><td class="seg">All-in-one</td><td>Cora (новый)</td><td>всё в одном + AI-коуч</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <p class="body"><span class="lead">Тренд:</span> раньше «всё-в-одном» проигрывали узким специалистам, но сейчас разрыв в качестве закрылся — окно для холистиков открывается.</p>
+    </div>
+  </section>
+
+  <!-- 5. Differentiation -->
+  <section>
+    <div class="s-title"><span class="s-num">5</span> Где реально можно отличаться</div>
+    <div class="card">
+      <ul class="clean">
+        <li class="tick"><b>Локализация</b> — русский / узбекский, местные реалии. Глобальные логгеры этого не дают.</li>
+        <li class="tick"><b>Единый лог</b> тренировки + еда + сон + <b>фото прогресса тела и лица</b> в одном — этого нет ни у FitStars, ни у глобальных логгеров.</li>
+        <li class="tick"><b>B2B для локальных тренеров</b> — Trainerize берёт $26–137/мес, для узбекского тренера это дорого. Дешёвый локальный аналог — отдельная возможность.</li>
+        <li class="tick"><b>Telegram-first</b> — ты уже это строишь; в СНГ Telegram — родная среда, а не отдельное приложение из стора.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Caveats -->
+  <section>
+    <div class="s-title"><span class="s-num">!</span> Честные оговорки</div>
+    <div class="card warn">
+      <ul class="clean">
+        <li>Масштаб FitStars / GymTeam частично самозаявленный (маркетинг-баннеры).</li>
+        <li>Бенчмарки ARPU / конверсии смещены к клиентам монетизационных SDK — реальные средние <b>ниже</b>.</li>
+        <li>Гипотеза «люди устали от кучи health-приложений и хотят одно» звучит логично, но <b>конкретная статистика в её пользу не прошла проверку</b> — не строй питч только на ней.</li>
+      </ul>
+      <p class="body" style="margin-top:14px"><span class="lead">Открытый вопрос №1:</span> готовность платить за подписку именно в Узбекистане. Данных нет — проверяется только живым тестом на твоей аудитории.</p>
+    </div>
+  </section>
+
+  <!-- Forks -->
+  <section>
+    <div class="s-title">Три развилки — что дальше</div>
+    <div class="forks">
+      <div class="fork a"><div class="k">ВАРИАНТ A</div><h4>СНГ B2C</h4><p>Холистик-дневник для дисциплинированных людей. Подписка. Свободная ниша, но нужно доказать готовность платить.</p></div>
+      <div class="fork b"><div class="k">ВАРИАНТ B</div><h4>B2B тренерам</h4><p>Дешёвый локальный инструмент тренер↔клиент. Глобалы дороги. Быстрее деньги, выше требования к продукту.</p></div>
+      <div class="fork c"><div class="k">ВАРИАНТ C</div><h4>Сначала себе</h4><p>Доводишь личный инструмент, рынок проверяешь параллельно на своей аудитории. Меньше риск.</p></div>
+    </div>
+  </section>
+
+  <!-- Sources -->
+  <section>
+    <div class="s-title" style="font-size:18px"><span class="s-num" style="background:var(--muted)">↗</span> Источники</div>
+    <div class="card src">
+      <ul class="clean" style="margin:0">
+        <li><a href="https://www.grandviewresearch.com/industry-analysis/fitness-app-market">Grand View Research</a> · <a href="https://www.polarismarketresearch.com/industry-analysis/fitness-app-market">Polaris</a> · <a href="https://www.statista.com/outlook/amo/app/health-fitness/worldwide/">Statista</a> — размер рынка</li>
+        <li><a href="https://www.revenuecat.com/state-of-subscription-apps-2025">RevenueCat</a> · <a href="https://adapty.io/blog/health-fitness-app-subscription-benchmarks/">Adapty</a> — ARPU, конверсия, подписки</li>
+        <li><a href="https://fitstars.ru/">FitStars</a> · <a href="https://gymteam.ru/">GymTeam</a> · <a href="https://forbes.ru/svoi-biznes/522235">Forbes</a> — рынок РФ/СНГ</li>
+        <li><a href="https://www.spot.uz/ru/2025/01/31/1fit/">Spot.uz (1Fit)</a> — Узбекистан</li>
+        <li><a href="https://assistantcoach.fit/blog/real-cost-fitness-coaching-software/">AssistantCoach</a> — цены B2B (Trainerize/TrueCoach/Everfit)</li>
+        <li><a href="https://askvora.com/blog/best-apps-nutrition-recovery-workouts-2026">Vora</a> · <a href="https://www.hevyapp.com/best-workout-tracker-app/">Hevy</a> — глобальный ландшафт</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="footer">Собрано многоагентным веб-ресёрчем с проверкой фактов · данные актуальны на середину 2026</div>
+
+</div>
+</body>
+</html>
